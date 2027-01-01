@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hotelPrueba — Editorial</title>
+    <meta
+      name="description"
+      content="hotelPrueba — Arquitectura editorial en dos tonos."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="tone-dark">
+    <header class="site-header" data-header>
+      <div class="container site-header__inner">
+        <a href="#top" class="brand-logo" data-logo-target>hotelPrueba</a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#explorar" class="site-nav__link">Explorar</a>
+          <a href="#ruta" class="site-nav__link">Ruta</a>
+          <button type="button" class="btn-outline" data-open-booking>
+            Reservar
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="frame-placeholder tone-dark" aria-label="Inicio">
+        <div class="container frame-placeholder__inner">
+          <p class="mono-label">[ 00° 00' S · 00° 00' W ]</p>
+          <h1 class="display-title">hotelPrueba</h1>
+          <p class="body-muted">
+            Base editorial inicializada con Vite, paleta estricta de 2 tonos y
+            módulos preparados para Lenis y GSAP.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
