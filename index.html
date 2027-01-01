@@ -6,8 +6,41 @@
     <title>hotelPrueba — Editorial</title>
     <meta
       name="description"
-      content="hotelPrueba — Arquitectura editorial en dos tonos."
+      content="hotelPrueba — Refugio editorial de arquitectura minimalista en dos tonos."
     />
+
+    <!-- CSS crítico inline: evita FOUC fijando #111317 y transición de entrada suave -->
+    <style>
+      html,
+      body {
+        background-color: #111317;
+        color: #FAF9F6;
+        margin: 0;
+        padding: 0;
+        overflow-x: clip;
+      }
+
+      body {
+        opacity: 0;
+        transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      html.is-ready body {
+        opacity: 1;
+      }
+    </style>
+    <noscript>
+      <style>
+        body {
+          opacity: 1 !important;
+        }
+      </style>
+    </noscript>
+    <script>
+      window.setTimeout(function () {
+        document.documentElement.classList.add('is-ready');
+      }, 650);
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,33 +48,936 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="tone-dark">
+    <!-- Logotipo FLIP inicial (vuela del centro exacto al header) -->
+    <div class="intro-logo" data-logo-intro aria-hidden="true">hotelPrueba</div>
+
+    <!-- Header Fijo Minimalista -->
     <header class="site-header" data-header>
-      <div class="container site-header__inner">
-        <a href="#top" class="brand-logo" data-logo-target>hotelPrueba</a>
-        <nav class="site-nav" aria-label="Navegación principal">
-          <a href="#explorar" class="site-nav__link">Explorar</a>
-          <a href="#ruta" class="site-nav__link">Ruta</a>
-          <button type="button" class="btn-outline" data-open-booking>
-            Reservar
-          </button>
-        </nav>
+      <div class="container site-header__inner" data-header-inner>
+        <a
+          href="#top"
+          class="brand-logo brand-logo--hidden"
+          data-logo-target
+          aria-label="hotelPrueba — Inicio"
+        >hotelPrueba</a>
+
+        <div class="site-header__right" data-header-right>
+          <span
+            class="site-header__divider"
+            data-logo-divider
+            aria-hidden="true"
+          ></span>
+          <nav
+            class="site-nav"
+            data-header-nav
+            aria-label="Navegación principal"
+          >
+            <a href="#explorar" class="site-nav__link">Explorar</a>
+            <a href="#ruta" class="site-nav__link">Ruta</a>
+            <button type="button" class="btn-outline" data-open-booking>
+              Reservar
+            </button>
+          </nav>
+        </div>
       </div>
     </header>
 
     <main id="top">
-      <section class="frame-placeholder tone-dark" aria-label="Inicio">
-        <div class="container frame-placeholder__inner">
-          <p class="mono-label">[ 00° 00' S · 00° 00' W ]</p>
-          <h1 class="display-title">hotelPrueba</h1>
-          <p class="body-muted">
-            Base editorial inicializada con Vite, paleta estricta de 2 tonos y
-            módulos preparados para Lenis y GSAP.
-          </p>
+      <!-- Frame 01 — Intro Logo-a-Header (FLIP) + Hero Video HD de Ciudad -->
+      <section class="hero tone-dark" data-hero aria-label="Introducción">
+        <div class="hero__media" aria-hidden="true">
+          <!-- Video HD de ciudad a pantalla completa -->
+          <video
+            class="hero__video"
+            data-hero-video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            disablepictureinpicture
+          >
+            <source src="/media/hero-city.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Degradado mínimo solo en bordes superior/inferior (centro 100% nítido) -->
+          <div class="hero__vignette"></div>
+        </div>
+
+        <!-- Composición limpia: solo esquina inferior izquierda y señal inferior derecha -->
+        <div class="container hero__overlay">
+          <aside class="hero__caption" data-hero-reveal>
+            <span class="hero__rule" aria-hidden="true"></span>
+            <p class="mono-label hero__coords">[ 33° 26' S · 70° 39' W ]</p>
+            <p class="hero__desc">
+              Arquitectura silenciosa entre la ciudad y la altura. Un ritmo
+              pausado diseñado para permanecer.
+            </p>
+          </aside>
+
+          <a
+            href="#transicion-atmosferica"
+            class="hero__scroll-cue"
+            data-hero-reveal
+            aria-label="Deslizar hacia abajo"
+          >
+            <span class="hero__scroll-text">DESLIZA</span>
+            <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Transición Atmosférica (~215svh) — Nubes Orgánicas Solapadas + Párrafo Flotante -->
+      <section
+        id="transicion-atmosferica"
+        class="cloud-transition"
+        data-cloud-transition
+        aria-label="Transición atmosférica"
+      >
+        <!-- Velo inferior continuo: funde la bruma hacia el cielo sólido #FAF9F6 de Frame 02 -->
+        <div class="cloud-transition__veil" aria-hidden="true"></div>
+
+        <div class="cloud-transition__stage">
+          <!-- Capa trasera: bruma amplia de ascenso lento -->
+          <div
+            class="cloud-layer cloud-layer--far"
+            data-cloud-layer="far"
+            aria-hidden="true"
+          >
+            <img
+              class="cloud-layer__img"
+              data-cloud-img="far"
+              alt=""
+              decoding="async"
+            />
+          </div>
+
+          <!-- Capa media: bancos densos de cúmulos con deriva izquierda y expansión -->
+          <div
+            class="cloud-layer cloud-layer--mid"
+            data-cloud-layer="mid"
+            aria-hidden="true"
+          >
+            <img
+              class="cloud-layer__img"
+              data-cloud-img="mid"
+              alt=""
+              decoding="async"
+            />
+          </div>
+
+          <!-- Párrafo Editorial Flotante (entre capa media y capa frontal) -->
+          <div class="cloud-transition__sticky">
+            <div class="container cloud-transition__content">
+              <div class="cloud-quote" data-cloud-quote>
+                <p class="mono-label cloud-quote__eyebrow">
+                  [ 01 · TRÁNSITO ]
+                </p>
+                <p class="cloud-quote__text">
+                  Dejar atrás el pulso eléctrico de la ciudad para habitar una
+                  quietud precisa, donde la luz cambia con la altura y
+                  <em>el tiempo recupera su propia escala</em>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capa frontal: jirones ligeros pasando frente a la cámara hacia la derecha -->
+          <div
+            class="cloud-layer cloud-layer--near"
+            data-cloud-layer="near"
+            aria-hidden="true"
+          >
+            <img
+              class="cloud-layer__img"
+              data-cloud-img="near"
+              alt=""
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 02 — Montaña a Pantalla Completa con Cielo Blanco Superior -->
+      <section
+        id="explorar"
+        class="mountain-frame tone-light"
+        data-mountain-frame
+        data-header-tone="dark"
+        aria-label="Arquitectura y montaña"
+      >
+        <!-- Tercio superior: cielo --tone-light reservado para titular y descripción breve -->
+        <div class="mountain-frame__sky">
+          <div class="container mountain-frame__header" data-mountain-reveal>
+            <p class="mono-label mountain-frame__eyebrow">
+              [ 02 · ALTITUD · 2.480 M ]
+            </p>
+            <h2 class="mountain-frame__title">
+              Horizonte abierto sobre <em>cielo en blanco</em>
+            </h2>
+            <p class="mountain-frame__desc">
+              Dos tercios de geografía intacta bajo una pausa de luz pura.
+              Refugio mínimo concebido para fundirse con la pendiente.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dos tercios inferiores: escena de montaña a todo lo ancho con parallax sutil -->
+        <div class="mountain-frame__stage">
+          <div class="mountain-frame__parallax" data-mountain-parallax>
+            <!-- Fallback vectorial arquitectónico en estricta paleta de 2 tonos -->
+            <div class="mountain-frame__fallback" aria-hidden="true">
+              <svg
+                class="mountain-svg"
+                viewBox="0 0 1600 720"
+                preserveAspectRatio="xMidYMax slice"
+              >
+                <defs>
+                  <linearGradient
+                    id="mountain-ridge-far"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stop-color="#111317" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#111317" stop-opacity="0.04" />
+                  </linearGradient>
+                  <linearGradient
+                    id="mountain-ridge-mid"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stop-color="#111317" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#111317" stop-opacity="0.12" />
+                  </linearGradient>
+                  <linearGradient
+                    id="mountain-ridge-near"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0%" stop-color="#111317" stop-opacity="0.88" />
+                    <stop offset="100%" stop-color="#111317" stop-opacity="0.98" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Cordón lejano -->
+                <path
+                  d="M0 430 L170 315 L340 365 L560 225 L775 305 L1035 180 L1275 290 L1460 235 L1600 310 L1600 720 L0 720 Z"
+                  fill="url(#mountain-ridge-far)"
+                />
+                <!-- Cordón intermedio -->
+                <path
+                  d="M0 495 L230 390 L440 440 L700 280 L920 380 L1185 250 L1410 360 L1600 320 L1600 720 L0 720 Z"
+                  fill="url(#mountain-ridge-mid)"
+                />
+                <!-- Cresta principal -->
+                <path
+                  d="M0 570 L285 450 L515 510 L820 355 L1060 465 L1335 390 L1600 475 L1600 720 L0 720 Z"
+                  fill="url(#mountain-ridge-near)"
+                />
+                <!-- Aristas luminosas mínimas en --tone-light -->
+                <path
+                  d="M560 225 L700 280 M1035 180 L1185 250 M820 355 L1060 465"
+                  stroke="#FAF9F6"
+                  stroke-opacity="0.18"
+                  stroke-width="1"
+                  fill="none"
+                />
+              </svg>
+            </div>
+
+            <!-- Fotografía real (se funde suavemente cuando exista public/media/mountain-sky.webp) -->
+            <img
+              class="mountain-frame__img"
+              data-progressive-img
+              src="/media/mountain-sky.webp"
+              alt="Vista panorámica de la montaña bajo cielo claro"
+              decoding="async"
+            />
+          </div>
+
+          <!-- Fundido superior hacia --tone-light para unir cielo e imagen -->
+          <div class="mountain-frame__feather" aria-hidden="true"></div>
+
+          <!-- Coordenadas sutiles sobre la base de la escena -->
+          <div class="container mountain-frame__meta">
+            <span class="mono-label mountain-frame__meta-tag">
+              [ 33° 21' S · 70° 14' W ]
+            </span>
+            <span class="mono-label mountain-frame__meta-tag">
+              CORDILLERA · VISTA NORTE
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 03 — Galería Horizontal Acoplada (Pinned >= 768px / Scroll-Snap < 768px) -->
+      <section
+        id="galeria"
+        class="gallery-section tone-light"
+        data-horizontal-gallery
+        data-header-tone="dark"
+        aria-label="Galería editorial"
+      >
+        <div class="gallery-pin" data-gallery-pin>
+          <div class="gallery-viewport" data-gallery-viewport>
+            <div class="gallery-track" data-gallery-track>
+              <!-- Composición 01: Panorámica 16:9 + par de verticales 3:4 escalonadas -->
+              <article
+                class="gallery-slide gallery-slide--01"
+                data-gallery-slide
+                data-slide-label="01 · HORIZONTE"
+              >
+                <div class="comp-01">
+                  <figure class="media-frame media-frame--16-9 comp-01__wide">
+                    <div class="media-frame__placeholder" aria-hidden="true">
+                      <span class="media-frame__ratio">16 : 9</span>
+                      <span class="media-frame__file">gallery-01a.webp</span>
+                    </div>
+                    <img
+                      class="media-frame__img"
+                      data-progressive-img
+                      src="/media/gallery-01a.webp"
+                      alt="Panorámica arquitectónica del refugio"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption class="media-frame__caption">
+                      <span>01A</span>
+                      <span>Pabellón principal · Luz de mañana</span>
+                    </figcaption>
+                  </figure>
+
+                  <div class="comp-01__pair">
+                    <figure class="media-frame media-frame--3-4 comp-01__v1">
+                      <div class="media-frame__placeholder" aria-hidden="true">
+                        <span class="media-frame__ratio">3 : 4</span>
+                        <span class="media-frame__file">gallery-01b.webp</span>
+                      </div>
+                      <img
+                        class="media-frame__img"
+                        data-progressive-img
+                        src="/media/gallery-01b.webp"
+                        alt="Detalle vertical de galería interior"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption class="media-frame__caption">
+                        <span>01B</span>
+                        <span>Umbral oeste</span>
+                      </figcaption>
+                    </figure>
+
+                    <figure class="media-frame media-frame--3-4 comp-01__v2">
+                      <div class="media-frame__placeholder" aria-hidden="true">
+                        <span class="media-frame__ratio">3 : 4</span>
+                        <span class="media-frame__file">gallery-01c.webp</span>
+                      </div>
+                      <img
+                        class="media-frame__img"
+                        data-progressive-img
+                        src="/media/gallery-01c.webp"
+                        alt="Vista vertical hacia el valle"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption class="media-frame__caption">
+                        <span>01C</span>
+                        <span>Terraza silenciosa</span>
+                      </figcaption>
+                    </figure>
+                  </div>
+
+                  <div class="slide-editorial-mobile">
+                    <h3 class="slide-editorial-mobile__title">
+                      Horizonte y <em>pabellón</em>
+                    </h3>
+                    <p class="slide-editorial-mobile__desc">
+                      Líneas abiertas hacia el valle y transiciones de luz
+                      natural a lo largo del día.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Composición 02: Díptico asimétrico (vertical alta 2:3 + nota editorial + cuadrada 1:1 desplazada) -->
+              <article
+                class="gallery-slide gallery-slide--02"
+                data-gallery-slide
+                data-slide-label="02 · PROPORCIÓN"
+              >
+                <div class="comp-02">
+                  <figure class="media-frame media-frame--2-3 comp-02__tall">
+                    <div class="media-frame__placeholder" aria-hidden="true">
+                      <span class="media-frame__ratio">2 : 3</span>
+                      <span class="media-frame__file">gallery-02a.webp</span>
+                    </div>
+                    <img
+                      class="media-frame__img"
+                      data-progressive-img
+                      src="/media/gallery-02a.webp"
+                      alt="Habitación editorial de doble altura"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption class="media-frame__caption">
+                      <span>02A</span>
+                      <span>Suite de piedra y sombra</span>
+                    </figcaption>
+                  </figure>
+
+                  <div class="comp-02__aside">
+                    <div class="comp-02__note">
+                      <span class="comp-02__rule" aria-hidden="true"></span>
+                      <p class="mono-label">[ NOTA EDITORIAL ]</p>
+                      <h3 class="comp-02__heading">
+                        Materia contenida, <em>escala humana</em>
+                      </h3>
+                      <p class="comp-02__copy">
+                        Cada estancia reduce el ruido visual a línea, textura y
+                        luz natural. Nada sobra frente al paisaje exterior.
+                      </p>
+                    </div>
+
+                    <figure class="media-frame media-frame--1-1 comp-02__square">
+                      <div class="media-frame__placeholder" aria-hidden="true">
+                        <span class="media-frame__ratio">1 : 1</span>
+                        <span class="media-frame__file">gallery-02b.webp</span>
+                      </div>
+                      <img
+                        class="media-frame__img"
+                        data-progressive-img
+                        src="/media/gallery-02b.webp"
+                        alt="Composición cuadrada de mobiliario sobrio"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <figcaption class="media-frame__caption">
+                        <span>02B</span>
+                        <span>Estudio de luz cenital</span>
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Composición 03: Trío editorial con distintas alturas y alineaciones (4:5, 3:4, 4:3) -->
+              <article
+                class="gallery-slide gallery-slide--03"
+                data-gallery-slide
+                data-slide-label="03 · MATERIA"
+              >
+                <div class="comp-03">
+                  <figure class="media-frame media-frame--4-5 comp-03__a">
+                    <div class="media-frame__placeholder" aria-hidden="true">
+                      <span class="media-frame__ratio">4 : 5</span>
+                      <span class="media-frame__file">gallery-03a.webp</span>
+                    </div>
+                    <img
+                      class="media-frame__img"
+                      data-progressive-img
+                      src="/media/gallery-03a.webp"
+                      alt="Detalle de textura mineral en muro"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption class="media-frame__caption">
+                      <span>03A</span>
+                      <span>Textura y calma</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="media-frame media-frame--3-4 comp-03__b">
+                    <div class="media-frame__placeholder" aria-hidden="true">
+                      <span class="media-frame__ratio">3 : 4</span>
+                      <span class="media-frame__file">gallery-03b.webp</span>
+                    </div>
+                    <img
+                      class="media-frame__img"
+                      data-progressive-img
+                      src="/media/gallery-03b.webp"
+                      alt="Salón central con ventanal de piso a techo"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption class="media-frame__caption">
+                      <span>03B</span>
+                      <span>Salón de lectura</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="media-frame media-frame--4-3 comp-03__c">
+                    <div class="media-frame__placeholder" aria-hidden="true">
+                      <span class="media-frame__ratio">4 : 3</span>
+                      <span class="media-frame__file">gallery-03c.webp</span>
+                    </div>
+                    <img
+                      class="media-frame__img"
+                      data-progressive-img
+                      src="/media/gallery-03c.webp"
+                      alt="Mesa editorial frente a la cordillera"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption class="media-frame__caption">
+                      <span>03C</span>
+                      <span>Comedor de altura</span>
+                    </figcaption>
+                  </figure>
+
+                  <div class="slide-editorial-mobile">
+                    <h3 class="slide-editorial-mobile__title">
+                      Materia y <em>silencio</em>
+                    </h3>
+                    <p class="slide-editorial-mobile__desc">
+                      Piedra mineral, sombra medida y vistas continuas hacia la
+                      cordillera.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Composición 04: Cierre cinematográfico ultra ancho 21:9 -->
+              <article
+                class="gallery-slide gallery-slide--04"
+                data-gallery-slide
+                data-slide-label="04 · CLAUSURA"
+              >
+                <div class="comp-04">
+                  <figure class="media-frame media-frame--21-9 comp-04__cinema">
+                    <div class="media-frame__placeholder" aria-hidden="true">
+                      <span class="media-frame__ratio">21 : 9</span>
+                      <span class="media-frame__file">gallery-04-wide.webp</span>
+                    </div>
+                    <img
+                      class="media-frame__img"
+                      data-progressive-img
+                      src="/media/gallery-04-wide.webp"
+                      alt="Cierre panorámico cinematográfico al atardecer"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption class="media-frame__caption">
+                      <span>04</span>
+                      <span>Perspectiva continua · Última luz</span>
+                    </figcaption>
+                  </figure>
+
+                  <div class="slide-editorial-mobile">
+                    <h3 class="slide-editorial-mobile__title">
+                      Clausura en <em>última luz</em>
+                    </h3>
+                    <p class="slide-editorial-mobile__desc">
+                      Una pausa cinematográfica donde la arquitectura se funde
+                      con el anochecer.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Indicador inferior: Contador 01 / 04 + barra de progreso lineal de 1px -->
+          <div class="container gallery-hud">
+            <div class="gallery-hud__counter" aria-live="polite">
+              <span data-gallery-current>01</span>
+              <span class="gallery-hud__sep">/</span>
+              <span data-gallery-total>04</span>
+            </div>
+
+            <div class="gallery-hud__track" aria-hidden="true">
+              <div class="gallery-hud__fill" data-gallery-progress></div>
+            </div>
+
+            <p class="mono-label gallery-hud__label" data-gallery-label>
+              01 · HORIZONTE
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 04 — Proceso Minimalista (4 Pasos con bordes 1px e inversión en hover) -->
+      <section
+        id="proceso"
+        class="process-frame tone-light"
+        data-process-frame
+        data-header-tone="dark"
+        aria-label="Proceso de estancia"
+      >
+        <div class="container">
+          <header class="process-frame__header">
+            <p class="mono-label">[ 04 · SECUENCIA ]</p>
+            <h2 class="process-frame__title">
+              Cuatro tiempos para <em>habitar la calma</em>
+            </h2>
+          </header>
+
+          <ol class="process-grid">
+            <li class="process-step" tabindex="0">
+              <div class="process-step__top">
+                <span class="process-step__num">01</span>
+                <span class="process-step__coord">INICIO</span>
+              </div>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Llegada</h3>
+                <p class="process-step__desc">
+                  Recepción privada lejos del tránsito habitual. Traslado directo
+                  desde la ciudad hasta la primera cota de silencio.
+                </p>
+              </div>
+              <span class="process-step__foot">45 MIN · ACCESO DIRECTO</span>
+            </li>
+
+            <li class="process-step" tabindex="0">
+              <div class="process-step__top">
+                <span class="process-step__num">02</span>
+                <span class="process-step__coord">PAUSA</span>
+              </div>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Estancia</h3>
+                <p class="process-step__desc">
+                  Espacios despojados de artificio, luz natural filtrada y
+                  servicio discreto sincronizado con tu propio ritmo.
+                </p>
+              </div>
+              <span class="process-step__foot">SUITES · LUZ DE ALTURA</span>
+            </li>
+
+            <li class="process-step" tabindex="0">
+              <div class="process-step__top">
+                <span class="process-step__num">03</span>
+                <span class="process-step__coord">TERRITORIO</span>
+              </div>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Ciudad &amp; Entorno</h3>
+                <p class="process-step__desc">
+                  Recorridos curados entre arquitectura contemporánea, senderos
+                  de montaña y miradores de horizonte despejado.
+                </p>
+              </div>
+              <span class="process-step__foot">RUTAS · GUÍA PRIVADA</span>
+            </li>
+
+            <li class="process-step" tabindex="0">
+              <div class="process-step__top">
+                <span class="process-step__num">04</span>
+                <span class="process-step__coord">CIERRE</span>
+              </div>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Retorno</h3>
+                <p class="process-step__desc">
+                  Salida sin prisas al amanecer o al caer la tarde, con regreso
+                  coordinado punto a punto hasta tu próximo destino.
+                </p>
+              </div>
+              <span class="process-step__foot">DESPEDIDA · SIN HORARIOS</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Frame 05 — Planeta Animado Vivo + Ruta Geodésica (Canvas 2D a 60 FPS) -->
+      <section
+        id="ruta"
+        class="planet-frame tone-dark"
+        data-planet-section
+        data-header-tone="light"
+        aria-label="Ruta geodésica"
+      >
+        <div class="planet-frame__sticky">
+          <canvas
+            class="planet-frame__canvas"
+            data-planet-canvas
+            aria-hidden="true"
+          ></canvas>
+
+          <div class="container planet-frame__hud">
+            <div class="planet-frame__top">
+              <div class="planet-frame__heading">
+                <p class="mono-label planet-frame__eyebrow">
+                  [ 05 · TRAVESÍA GEODÉSICA ]
+                </p>
+                <h2 class="planet-frame__title">
+                  Del pulso urbano al <em>horizonte exacto</em>
+                </h2>
+              </div>
+
+              <div class="planet-frame__telemetry" aria-live="polite">
+                <span class="mono-label planet-frame__telemetry-label">
+                  PROGRESO DE RUTA
+                </span>
+                <span class="planet-frame__percent" data-planet-percent>
+                  00%
+                </span>
+              </div>
+            </div>
+
+            <div class="planet-frame__bottom">
+              <div class="planet-frame__node">
+                <span class="mono-label planet-frame__node-tag">
+                  [ PUNTO DE INICIO ]
+                </span>
+                <span class="planet-frame__node-meta">
+                  33° 26' S · 70° 39' W · CIUDAD
+                </span>
+              </div>
+
+              <div class="planet-frame__bar" aria-hidden="true">
+                <div
+                  class="planet-frame__bar-fill"
+                  data-planet-progress-bar
+                ></div>
+              </div>
+
+              <div class="planet-frame__node planet-frame__node--end">
+                <span class="mono-label planet-frame__node-tag">
+                  [ DESTINO ]
+                </span>
+                <span class="planet-frame__node-meta">
+                  33° 21' S · 70° 14' W · CORDILLERA
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
+
+    <!-- Frame 06 — Footer Tipo Atlas + Logo Monumental SVG de borde a borde -->
+    <footer
+      class="atlas-footer tone-dark"
+      data-header-tone="light"
+      aria-label="Pie de página"
+    >
+      <div class="container atlas-footer__top">
+        <div class="atlas-footer__cta">
+          <p class="mono-label atlas-footer__eyebrow">[ 06 · RESERVAS ]</p>
+          <h2 class="atlas-footer__title">
+            Reserva tu próxima <em>estancia</em>
+          </h2>
+          <p class="atlas-footer__subtitle">
+            Disponibilidad limitada por temporada. Atención directa para
+            estancias individuales y retiros privados.
+          </p>
+          <button
+            type="button"
+            class="btn-outline atlas-footer__btn"
+            data-open-booking
+          >
+            Solicitar reserva
+          </button>
+        </div>
+
+        <div class="atlas-grid">
+          <div class="atlas-col">
+            <h3 class="atlas-col__title">Coordenadas</h3>
+            <ul class="atlas-col__list">
+              <li>33° 21' 14" S</li>
+              <li>70° 14' 08" W</li>
+              <li>ALT · 2.480 M</li>
+              <li>UTC −04:00</li>
+            </ul>
+          </div>
+
+          <div class="atlas-col">
+            <h3 class="atlas-col__title">Ubicación</h3>
+            <ul class="atlas-col__list">
+              <li>Sector Cordillera Alta</li>
+              <li>Km 42 · Ruta Escénica</li>
+              <li>Acceso Privado 24/7</li>
+              <li>Helipuerto &amp; Traslado</li>
+            </ul>
+          </div>
+
+          <div class="atlas-col">
+            <h3 class="atlas-col__title">Enlaces</h3>
+            <ul class="atlas-col__list">
+              <li><a href="#top" class="atlas-col__link">Inicio</a></li>
+              <li><a href="#explorar" class="atlas-col__link">Montaña</a></li>
+              <li><a href="#galeria" class="atlas-col__link">Galería</a></li>
+              <li><a href="#proceso" class="atlas-col__link">Proceso</a></li>
+              <li><a href="#ruta" class="atlas-col__link">Ruta</a></li>
+            </ul>
+          </div>
+
+          <div class="atlas-col">
+            <h3 class="atlas-col__title">Portafolio</h3>
+            <ul class="atlas-col__list">
+              <li>hotelPrueba · Edición 01</li>
+              <li>Sistema estricto 2 tonos</li>
+              <li>Vite · Lenis · GSAP</li>
+              <li>© 2027 · Pieza Editorial</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cierre: Logotipo monumental edge-to-edge sin scroll horizontal -->
+      <div class="atlas-footer__wordmark" aria-hidden="true">
+        <svg
+          class="atlas-wordmark-svg"
+          viewBox="0 0 1200 180"
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <text
+            x="600"
+            y="142"
+            text-anchor="middle"
+            textLength="1180"
+            lengthAdjust="spacing"
+            fill="#FAF9F6"
+            font-family="'Cormorant Garamond', Georgia, serif"
+            font-weight="400"
+            font-size="184"
+          >hotelPrueba</text>
+        </svg>
+      </div>
+    </footer>
+
+    <!-- Modal Limpio de Reserva (Paleta Estricta 2 Tonos) -->
+    <div
+      class="booking-modal"
+      data-booking-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="booking-modal-title"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="booking-modal__backdrop" data-close-booking></div>
+
+      <div
+        class="booking-modal__panel tone-light"
+        data-booking-panel
+        data-lenis-prevent
+      >
+        <header class="booking-modal__header">
+          <div>
+            <p class="mono-label">[ SOLICITUD DE ESTANCIA ]</p>
+            <h2 id="booking-modal-title" class="booking-modal__title">
+              hotelPrueba — <em>Reserva</em>
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="booking-modal__close"
+            data-close-booking
+            aria-label="Cerrar ventana de reserva"
+          >
+            CERRAR ✕
+          </button>
+        </header>
+
+        <form class="booking-form" data-booking-form novalidate>
+          <div class="booking-form__row booking-form__row--2">
+            <label class="booking-field">
+              <span class="booking-field__label">Nombre completo</span>
+              <input
+                type="text"
+                name="name"
+                class="booking-field__input"
+                placeholder="Ej. Clara Valdés"
+                autocomplete="name"
+                required
+              />
+            </label>
+
+            <label class="booking-field">
+              <span class="booking-field__label">Correo electrónico</span>
+              <input
+                type="email"
+                name="email"
+                class="booking-field__input"
+                placeholder="nombre@dominio.com"
+                autocomplete="email"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="booking-form__row booking-form__row--3">
+            <label class="booking-field">
+              <span class="booking-field__label">Llegada</span>
+              <input
+                type="date"
+                name="checkin"
+                class="booking-field__input"
+                required
+              />
+            </label>
+
+            <label class="booking-field">
+              <span class="booking-field__label">Salida</span>
+              <input
+                type="date"
+                name="checkout"
+                class="booking-field__input"
+                required
+              />
+            </label>
+
+            <label class="booking-field">
+              <span class="booking-field__label">Huéspedes</span>
+              <select name="guests" class="booking-field__input">
+                <option value="1">01 Huésped</option>
+                <option value="2" selected>02 Huéspedes</option>
+                <option value="3">03 Huéspedes</option>
+                <option value="4">04 Huéspedes</option>
+                <option value="privado">Retiro privado</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="booking-field">
+            <span class="booking-field__label">Notas de viaje (opcional)</span>
+            <textarea
+              name="notes"
+              rows="3"
+              class="booking-field__input booking-field__textarea"
+              placeholder="Preferencias de traslado, horario de llegada o requerimientos particulares."
+            ></textarea>
+          </label>
+
+          <p
+            class="booking-form__error"
+            data-booking-error
+            role="alert"
+            hidden
+          ></p>
+
+          <div class="booking-form__actions">
+            <span class="mono-label booking-form__hint">
+              RESPUESTA DIRECTA EN &lt; 24H
+            </span>
+            <button type="submit" class="btn-solid">
+              Enviar solicitud
+            </button>
+          </div>
+        </form>
+
+        <div class="booking-success" data-booking-success hidden>
+          <p class="mono-label">[ SOLICITUD REGISTRADA ]</p>
+          <h3 class="booking-success__title">
+            Gracias, <em data-booking-guest>invitado</em>.
+          </h3>
+          <p class="booking-success__copy" data-booking-summary></p>
+          <div class="booking-form__actions">
+            <span class="mono-label" data-booking-ref>REF · HP-0000</span>
+            <button type="button" class="btn-solid" data-close-booking>
+              Volver al sitio
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
